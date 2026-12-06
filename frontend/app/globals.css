@@ -1,0 +1,445 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Authentic Warm Aged Parchment Editorial Palette */
+  --bg-page: #F2ECE0;
+  --bg-surface: #EDE5D5;
+  --bg-sidebar: #E5DEC9;
+  --ink: #242019;
+  --ink-secondary: #524B42;
+  --ink-tertiary: #7D7567;
+  --accent: #7A581B;
+  --accent-hover: #5E4212;
+  --border: #CFC7B2;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  /* Compatibility aliases */
+  --page-bg: #F2ECE0;
+  --surface: #EDE5D5;
+  --text-primary: #242019;
+  --text-secondary: #524B42;
+  --text-tertiary: #7D7567;
+  --border-subtle: #CFC7B2;
+
+  --background: #F2ECE0;
+  --foreground: #242019;
+  --card: #EDE5D5;
+  --card-foreground: #242019;
+  --ring: #7A581B;
+  --primary: #242019;
+  --primary-foreground: #F2ECE0;
+}
+
+.dark {
+  /* Warm Antique Obsidian Library Palette */
+  --bg-page: #181614;
+  --bg-surface: #221F1C;
+  --bg-sidebar: #1C1917;
+  --ink: #F0EAE1;
+  --ink-secondary: #B5AC9D;
+  --ink-tertiary: #8A8174;
+  --accent: #D4AA50;
+  --accent-hover: #E5BE64;
+  --border: #38332C;
+
+  --page-bg: #181614;
+  --surface: #221F1C;
+  --text-primary: #F0EAE1;
+  --text-secondary: #B5AC9D;
+  --text-tertiary: #8A8174;
+  --border-subtle: #38332C;
+
+  --background: #181614;
+  --foreground: #F0EAE1;
+  --card: #221F1C;
+  --card-foreground: #F0EAE1;
+  --ring: #D4AA50;
+  --primary: #D4AA50;
+  --primary-foreground: #181614;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--ink);
+  background-color: var(--bg-page);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Subtle fine cotton-paper stipple texture (no white halo) */
+.dl-vellum-grain {
+  background-image:
+    radial-gradient(rgba(36, 32, 25, 0.04) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(122, 88, 27, 0.025) 0.5px, transparent 0.5px);
+  background-size: 22px 22px, 11px 11px;
+  background-position: 0 0, 5px 5px;
+  background-repeat: repeat, repeat;
+}
+
+.dark .dl-vellum-grain {
+  background-image:
+    radial-gradient(rgba(240, 234, 225, 0.03) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(212, 170, 80, 0.02) 0.5px, transparent 0.5px);
+  background-size: 22px 22px, 11px 11px;
+  background-position: 0 0, 5px 5px;
+  background-repeat: repeat, repeat;
+}
+
+/* Metallic Burnished Brass Top Edge Hairline */
+.dl-brass-bar {
+  background: linear-gradient(90deg, #684915 0%, #A97D2E 28%, #D4AA50 52%, #8F6822 78%, #684915 100%);
+}
+
+/* Signature Letterpress Ink Primary Button */
+.dl-btn-ink {
+  position: relative;
+  overflow: hidden;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms ease,
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+  box-shadow:
+    0 2px 0 rgba(18, 15, 11, 0.9),
+    0 6px 14px -8px rgba(32, 26, 19, 0.36);
+}
+
+.dl-btn-ink:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 3px 0 rgba(18, 15, 11, 0.92),
+    0 10px 20px -8px rgba(32, 26, 19, 0.42);
+}
+
+.dl-btn-ink:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(18, 15, 11, 0.85);
+}
+
+.dark .dl-btn-ink {
+  box-shadow:
+    0 2px 0 rgba(122, 88, 27, 0.85),
+    0 8px 18px -8px rgba(212, 170, 80, 0.28);
+}
+
+.dark .dl-btn-ink:hover {
+  box-shadow:
+    0 3px 0 rgba(122, 88, 27, 0.92),
+    0 12px 24px -8px rgba(212, 170, 80, 0.4);
+}
+
+.dark .dl-btn-ink:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(122, 88, 27, 0.85);
+}
+
+/* Signature Vellum Hairline Secondary Button */
+.dl-btn-vellum {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 180ms ease;
+  box-shadow:
+    0 2px 0 rgba(176, 165, 141, 0.72),
+    0 3px 8px -5px rgba(36, 32, 25, 0.14);
+}
+
+.dl-btn-vellum:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 3px 0 rgba(145, 128, 96, 0.76),
+    0 8px 16px -8px rgba(36, 32, 25, 0.2);
+}
+
+.dl-btn-vellum:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(176, 165, 141, 0.65);
+}
+
+.dark .dl-btn-vellum {
+  box-shadow:
+    0 2px 0 rgba(8, 7, 6, 0.88),
+    0 5px 12px -6px rgba(0, 0, 0, 0.55);
+}
+
+.dark .dl-btn-vellum:hover {
+  box-shadow:
+    0 3px 0 rgba(8, 7, 6, 0.94),
+    0 10px 20px -8px rgba(0, 0, 0, 0.68);
+}
+
+/* Refined Archival Dossier Surface Card (Warm Parchment Elevation) */
+.dl-dossier-card {
+  position: relative;
+  box-shadow:
+    0 2px 0 #D8CEB8,
+    0 10px 22px -12px rgba(36, 32, 25, 0.18),
+    0 2px 6px -2px rgba(36, 32, 25, 0.08);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms ease,
+    box-shadow 200ms ease,
+    background-color 160ms ease;
+}
+
+.dl-dossier-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 3px 0 #CFC3A8,
+    0 16px 32px -14px rgba(36, 32, 25, 0.24),
+    0 4px 10px -4px rgba(122, 88, 27, 0.12);
+}
+
+.dark .dl-dossier-card {
+  box-shadow:
+    0 2px 0 #141210,
+    0 14px 28px -12px rgba(0, 0, 0, 0.72);
+}
+
+.dark .dl-dossier-card:hover {
+  box-shadow:
+    0 3px 0 #100E0C,
+    0 20px 38px -14px rgba(0, 0, 0, 0.86);
+}
+
+/* Subtle Stacked Folio Sheet Edge beneath physical folders */
+.dl-folio-stack {
+  position: relative;
+}
+
+.dl-folio-stack::before,
+.dl-folio-stack::after {
+  content: "";
+  position: absolute;
+  border-radius: 0 0 2px 2px;
+  pointer-events: none;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dl-folio-stack::before {
+  left: 6px;
+  right: 6px;
+  bottom: -5px;
+  height: 5px;
+  background: #E5DEC9;
+  border: 1px solid #C9BFA6;
+  border-top: none;
+  z-index: -1;
+}
+
+.dl-folio-stack::after {
+  left: 12px;
+  right: 12px;
+  bottom: -9px;
+  height: 4px;
+  background: #DDD4BE;
+  border: 1px solid #C2B69B;
+  border-top: none;
+  z-index: -2;
+}
+
+.dark .dl-folio-stack::before {
+  background: #1C1917;
+  border-color: #38332C;
+}
+
+.dark .dl-folio-stack::after {
+  background: #161412;
+  border-color: #2E2923;
+}
+
+.dl-folio-stack:hover::before {
+  transform: translateY(1.5px);
+}
+
+.dl-folio-stack:hover::after {
+  transform: translateY(3px);
+}
+
+/* Architectural Ledger Plate (Grounded warm elevation) */
+.dl-plate {
+  box-shadow:
+    0 2px 0 rgba(196, 186, 162, 0.72),
+    0 10px 24px -14px rgba(36, 32, 25, 0.16);
+}
+
+.dark .dl-plate {
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.68),
+    0 14px 30px -14px rgba(0, 0, 0, 0.74);
+}
+
+/* Tactile Interactive Index Row */
+.dl-index-row {
+  transition: background-color 150ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease;
+}
+
+.dl-index-row:hover {
+  transform: translateX(4px);
+}
+
+/* Panel compatibility */
+.glass-panel,
+.glass-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CFC7B2;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B8AE96;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #38332C;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #50483E;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Accessible focus ring in archival brass */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Editorial Typography */
+.font-newsreader {
+  font-family: 'Newsreader', Georgia, serif;
+}
+
+.font-ui {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.font-courier {
+  font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 240ms ease-out forwards;
+}
+
+@keyframes dlRise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dl-rise {
+  animation: dlRise 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes dlShimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.dl-shimmer {
+  background: linear-gradient(90deg, #ece2cc 0%, #f8f1e0 45%, #e2cf9f 50%, #f8f1e0 55%, #ece2cc 100%);
+  background-size: 200% 100%;
+  animation: dlShimmer 1.6s linear infinite;
+}
+
+.dark .dl-shimmer {
+  background: linear-gradient(90deg, #2a2620 0%, #38332c 45%, #5a4a2a 50%, #38332c 55%, #2a2620 100%);
+  background-size: 200% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fadeIn,
+  .dl-rise,
+  .dl-shimmer,
+  .dl-btn-ink,
+  .dl-btn-vellum,
+  .dl-dossier-card {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Scoped Archival Slip-Rail Sidebar Typography & Depth */
+.dl-sidebar nav a,
+.dl-sidebar nav button {
+  font-size: 14px;
+}
+
+.dl-sidebar-kicker {
+  font-size: 10.5px !important;
+  line-height: 1.2 !important;
+}
+
+.dl-sidebar-doc {
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+}
+
+.dl-sidebar-pull {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease,
+    box-shadow 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-sidebar-pull {
+    transition: none;
+  }
+}

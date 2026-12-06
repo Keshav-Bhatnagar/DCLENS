@@ -1,0 +1,11 @@
+{
+  "name": "DecisionLens",
+  "description": "Transform messy thoughts, meeting audio, and documents into evidence-backed decisions and actionable roadmaps.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
